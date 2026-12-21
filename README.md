@@ -23,7 +23,7 @@ finding, it adds context to it.
 
 ## Repo contents
 
-| File | What it is |
+| File | Content |
 |---|---|
 | `MetaC_Net.ipynb` | The full executed pipeline, notebook form, 0 errors on re-run |
 | `MetaC_Net_PROJECT_REPORT.md` / `.pdf` | Full project report: methods, bugs found, results, limitations |
