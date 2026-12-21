@@ -66,25 +66,6 @@ Confidence Database; not redistributed here — obtain from OSF directly). 180 p
 6. **Leakage audit, ablation, explainability, uncertainty** - grouped train/test splits,
    study-identity ablation, coefficient inspection, bootstrap CIs.
 
-## Known bugs found and fixed (see the full report for details)
-
-- Accuracy-column detection missed substring variants like `Accuracy_col` — fixed.
-- Two studies (`Constant_2022`, plus the `Arbuzova_2021` pair) had **filename-mismatched
-  readmes** - the data file and its real readme were named inconsistently in the archive.
-  Found by checking for orphaned files on both sides, fixed via a verified manual override.
-- The first accuracy-derivation heuristic (`Stimulus == Response`) was **wrong 44% of the
-  time** on the studies that needed it — caught by sanity-checking the resulting accuracy
-  rates, and dropped entirely rather than patched piecemeal.
-
-## Known limitations (not hidden, see the full report)
-
-- Harmonized dataset covers 91/180 studies; real meta-d′ covers 62/91 of those.
-- Meta-d′ is fit pooled per study, not per-subject-then-averaged.
-- MetaC-Net v2 uses capped sequence length (20 trials) and subsampled training data for
-  tractable runtime.
-- The "other" domain group pools motor + reasoning + (empty) value_decision; a study-identity
-  ablation shows real heterogeneity within domains that this grouping doesn't capture.
-
 ## Reproducing
 
 Open `MetaC_Net.ipynb` and run top to bottom against a local copy of the Confidence Database
