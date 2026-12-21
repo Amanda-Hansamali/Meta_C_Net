@@ -1,6 +1,6 @@
 # MetaC-Net
 
-Does metacognitive performance — the relationship between confidence and accuracy — learned
+Does metacognitive performance- the relationship between confidence and accuracy - learned
 in one cognitive domain (e.g. visual perception) transfer to another (e.g. memory)? This
 project builds an end-to-end pipeline on the public **Confidence Database** (Rahnev et al.,
 2020, *Nature Human Behaviour*) to find out, and reports what it actually found, including
@@ -48,29 +48,29 @@ Confidence Database; not redistributed here — obtain from OSF directly). 180 p
 
 ## Pipeline (what each stage does)
 
-1. **Inventory & audit** — parse all 180 studies; detect confidence/accuracy/trial-order
+1. **Inventory & audit** - parse all 180 studies; detect confidence/accuracy/trial-order
    columns; count duplicates and parsing failures; reconcile README-vs-observed participant
    counts.
-2. **Domain classification** — full-text keyword search with task-section confidence
+2. **Domain classification** - full-text keyword search with task-section confidence
    tagging; every initially-unclassified study individually resolved by reading its actual
    readme; locked into a three-way grouping (perception / memory / other) for the
    leave-one-domain-out design.
-3. **Harmonization** — one standardized per-trial table across studies with a verified
+3. **Harmonization** - one standardized per-trial table across studies with a verified
    accuracy signal.
 4. **Metacognitive measurement** — type-2 AUROC (all trustworthy studies) and real
    meta-d′/M-ratio via SDT maximum-likelihood fitting (where stimulus/response coding could
    be verified).
-5. **ML baselines & MetaC-Net** — confidence-only logistic regression baselines, a
+5. **ML baselines & MetaC-Net** - confidence-only logistic regression baselines, a
    lightweight MLP, and a GRU with trial-sequence + subject-embedding structure, all
    evaluated leave-one-domain-out.
-6. **Leakage audit, ablation, explainability, uncertainty** — grouped train/test splits,
+6. **Leakage audit, ablation, explainability, uncertainty** - grouped train/test splits,
    study-identity ablation, coefficient inspection, bootstrap CIs.
 
 ## Known bugs found and fixed (see the full report for details)
 
 - Accuracy-column detection missed substring variants like `Accuracy_col` — fixed.
 - Two studies (`Constant_2022`, plus the `Arbuzova_2021` pair) had **filename-mismatched
-  readmes** — the data file and its real readme were named inconsistently in the archive.
+  readmes** - the data file and its real readme were named inconsistently in the archive.
   Found by checking for orphaned files on both sides, fixed via a verified manual override.
 - The first accuracy-derivation heuristic (`Stimulus == Response`) was **wrong 44% of the
   time** on the studies that needed it — caught by sanity-checking the resulting accuracy
