@@ -6,20 +6,12 @@ project builds an end-to-end pipeline on the public **Confidence Database** (Rah
 2020, *Nature Human Behaviour*) to find out, and reports what it actually found, including
 the negative results and the bugs it hit along the way.
 
-**Status:** core pipeline (Sections 4-23 of the project spec) built, executed, and verified.
+**Status:** core pipeline is built, executed, and verified.
 See [`MetaC_Net_PROJECT_REPORT.md`](MetaC_Net_PROJECT_REPORT.md) /
 [`MetaC_Net_PROJECT_REPORT.pdf`](MetaC_Net_PROJECT_REPORT.pdf) for full details, and
 [`MetaC_Net_PROGRESS_REPORT.md`](MetaC_Net_PROGRESS_REPORT.md) for the section-by-section
 build log.
 
-## Headline finding
-
-A model using only a single trial's confidence value shows **no** evidence of cross-domain
-transfer (leave-one-domain-out AUC gap ≈ 0). A model using recent trial history and subject
-identity (a small GRU with learned subject embeddings) **does** show a consistent transfer
-advantage (+0.03 to +0.06 AUC) over the same confidence-only baseline, on every held-out
-domain. Both results are reported — the richer model doesn't erase the simpler one's null
-finding, it adds context to it.
 
 ## Repo contents
 
@@ -29,16 +21,10 @@ finding, it adds context to it.
 | `MetaC_Net_PROJECT_REPORT.md` / `.pdf` | Full project report: methods, bugs found, results, limitations |
 | `MetaC_Net_PROGRESS_REPORT.md` | Section-by-section build log (what's done, what's a stated simplification) |
 | `study_inventory.csv` | 180-study metadata/audit table, with locked domain classification |
-| `harmonized_trials.csv.gz` | ~2.1M-trial standardized per-trial dataset (91/180 studies with verified accuracy) |
-| `stim_resp_check.csv` | Per-study eligibility check for real meta-d′ fitting |
-| `section7_metacog_by_study.csv` | Type-1 accuracy, confidence-accuracy r, type-2 AUROC per study |
 | `section7b_metad_results.csv` | Real meta-d′/M-ratio fits (62/91 studies) |
-| `sec9_baseline_in_domain.csv` | In-domain confidence-only logistic regression baselines |
-| `sec11_14_lodo.csv` | Leave-one-domain-out results, MetaC-Net v1 (lightweight MLP) |
 | `metacnet_v2_results.csv` | Leave-one-domain-out results, MetaC-Net v2 (GRU + subject embeddings) |
 | `sec16_ablation.csv` | Study-identity-vs-domain ablation |
-| `sec18_uncertainty.csv` | Bootstrap confidence intervals on leave-one-domain-out AUCs |
-| `*.png` | Domain-distribution and variable-availability figures |
+
 
 ## Data
 
